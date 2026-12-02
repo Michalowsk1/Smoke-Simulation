@@ -15,7 +15,6 @@ public class SmokeClass : MonoBehaviour
     public float yVel;
     public float minVel;
     public float velAdjuster;
-    public float windEffectEnhancer;
 
     [Header("Transparency Variables")]
     float alphaDecreaser;
@@ -74,14 +73,14 @@ public class SmokeClass : MonoBehaviour
         xVel = xVel + WindSystem.windInfluence.x;
         yVel = yVel + WindSystem.windInfluence.y;
 
-        transform.position = CalculateNewPos(new Vector2(randomnessX, randomnessY));
+        transform.position = CalculateNewPos(new Vector3(randomnessX, randomnessY, -3));
     }
 
     public void ManageSpread(SpriteRenderer sp , int ammountOfSmokeNearby)
     {
         if (sp.color.a > 0.15)
         {
-            GameObject newSmoke = Instantiate(Smoke, new Vector2(transform.position.x + Random.Range(-randSpawnRange, randSpawnRange), transform.position.y + Random.Range(-randSpawnRange, randSpawnRange)), Quaternion.identity);
+            GameObject newSmoke = Instantiate(Smoke, new Vector3(transform.position.x + Random.Range(-randSpawnRange, randSpawnRange), transform.position.y + Random.Range(-randSpawnRange, randSpawnRange), -3), Quaternion.identity);
             if(ammountOfSmokeNearby <= 5)
                 currAlpha = currAlpha - spreadDecrease;
             else
@@ -119,14 +118,14 @@ public class SmokeClass : MonoBehaviour
     {
 
         if(WindSystem.windInfluence.x < 0)
-            transform.position = new Vector3(transform.position.x + xVel - random.x, transform.position.y);
+            transform.position = new Vector3(transform.position.x + xVel - random.x, transform.position.y, -3);
         else
-            transform.position = new Vector3(transform.position.x + xVel + random.x, transform.position.y);
+            transform.position = new Vector3(transform.position.x + xVel + random.x, transform.position.y, -3);
 
         if (WindSystem.windInfluence.y < 0)
-            transform.position = new Vector3(transform.position.x, transform.position.y + yVel - random.y);
+            transform.position = new Vector3(transform.position.x, transform.position.y + yVel - random.y, -3);
         else
-            transform.position = new Vector3(transform.position.x, transform.position.y + yVel + random.y);
+            transform.position = new Vector3(transform.position.x, transform.position.y + yVel + random.y, -3);
 
         return transform.position;
 

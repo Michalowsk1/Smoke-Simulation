@@ -11,7 +11,7 @@ public class WindSystem : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         windInfluence = UIBehaviour.windUIArrowDir * UIBehaviour.windIntensityScalar;
     }

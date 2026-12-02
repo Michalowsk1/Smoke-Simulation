@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class UIBehaviour : MonoBehaviour
 {
+    #region windControls
     [SerializeField] private GameObject windArrowParent;
     [SerializeField] private GameObject windArrow;
     [SerializeField] private GameObject windArrowDirection;
@@ -13,6 +14,7 @@ public class UIBehaviour : MonoBehaviour
     [SerializeField] private Slider IntensitySlider;
     public static Vector2 windUIArrowDir;
     public static float windIntensityScalar;
+    #endregion
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,7 +22,7 @@ public class UIBehaviour : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         CalculateWindVariables();
     }

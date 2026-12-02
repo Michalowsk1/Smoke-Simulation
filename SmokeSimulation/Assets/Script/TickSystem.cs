@@ -16,10 +16,13 @@ public class TickSystem : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
-        Timer();
-        HasTickChanged();
+        if (SystemManager.simulationRunning)
+        {
+            Timer();
+            HasTickChanged();
+        }
     }
 
     public float Timer()

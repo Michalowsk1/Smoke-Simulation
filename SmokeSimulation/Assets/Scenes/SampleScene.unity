@@ -394,6 +394,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ab22a30902c07d4993c77c2c91b3f27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttons
+  SpawnContents: {fileID: 1201282355}
+  GraphSpawner: {fileID: 2072805969}
+  VariableContents: {fileID: 941717184}
+  ExtraContents: {fileID: 0}
+  Contents:
+  - {fileID: 1201282355}
+  - {fileID: 941717184}
+  - {fileID: 2072805969}
 --- !u!1 &198887074
 GameObject:
   m_ObjectHideFlags: 0
@@ -928,8 +936,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -57.7, y: -148.06}
-  m_SizeDelta: {x: 210.17, y: 43.64}
+  m_AnchoredPosition: {x: -55.44, y: -145.09}
+  m_SizeDelta: {x: 252.12, y: 50.42}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &389265070
 MonoBehaviour:
@@ -951,7 +959,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: What it does
+  m_text: How much each movement varies per frame
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -978,15 +986,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 22
+  m_fontSize: 20.7
   m_fontSizeBase: 22
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -1751,7 +1759,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 960096918}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 183931410}
+        m_TargetAssemblyTypeName: Buttons, Assembly-CSharp
+        m_MethodName: OpenSpawnTab
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &960096918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2284,10 +2304,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ea3bcc5f7d24dc4ea52034bada8d0e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VariableController
+  variableValue: {fileID: 492284706}
+  selectedSmokeSource: {fileID: 0}
   scaler: {fileID: 1788011237}
-  VariableName: 
-  VariableDescription: 
-  VariableValue: 
+  variableName: Randomness of Spread
+  variableDescription: 
 --- !u!1 &1403944123
 GameObject:
   m_ObjectHideFlags: 0
@@ -3602,8 +3623,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -57.7, y: -102.2}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -55.24, y: -96.018}
+  m_SizeDelta: {x: 235.65, y: 49.951}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1826110268
 MonoBehaviour:
@@ -3625,7 +3646,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Name of Variables
+  m_text: Randomness of Spread
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3652,15 +3673,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24.15
+  m_fontSize: 22.1
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -3930,7 +3951,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2026455761}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 183931410}
+        m_TargetAssemblyTypeName: Buttons, Assembly-CSharp
+        m_MethodName: OpenVariableTab
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2026455761
 MonoBehaviour:
   m_ObjectHideFlags: 0

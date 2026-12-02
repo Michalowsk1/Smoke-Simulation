@@ -1,7 +1,15 @@
+using System;
 using UnityEngine;
 
 public class Buttons : MonoBehaviour
 {
+    [SerializeField] GameObject SpawnContents;
+    [SerializeField] GameObject GraphSpawner;
+    [SerializeField] GameObject VariableContents;
+    [SerializeField] GameObject ExtraContents;
+
+    [SerializeField] GameObject[] Contents;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -22,5 +30,30 @@ public class Buttons : MonoBehaviour
     public void StartSim()
     {
         SystemManager.simulationRunning = true;
+    }
+
+    public void OpenSpawnTab()
+    {
+        ManangeTabChange(SpawnContents);
+        GraphSpawner.SetActive(true);
+    }
+
+    public void OpenVariableTab()
+    {
+        ManangeTabChange(VariableContents);
+    }
+
+    public void OpenExtraTab()
+    {
+        ManangeTabChange(ExtraContents);
+    }
+
+    public void ManangeTabChange(GameObject selected)
+    {
+        foreach(GameObject go in Contents)
+        {
+            go.SetActive(false);
+        }
+        selected.SetActive(true);
     }
 }

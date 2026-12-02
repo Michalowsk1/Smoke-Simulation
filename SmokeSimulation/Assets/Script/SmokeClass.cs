@@ -10,20 +10,20 @@ public class SmokeClass : MonoBehaviour
 
     [Header("Movement Variables")]
     public Vector2 randDir;
-    public float randRange;
+    public float randRange; //
     public float xVel;
     public float yVel;
     public float minVel;
-    public float velAdjuster;
+    public float velAdjuster; //
 
     [Header("Transparency Variables")]
     float alphaDecreaser;
     public float currAlpha;
-    public float alphaDecreaserIncrement;
+    public float alphaDecreaserIncrement; //
 
     [Header("Sreading Variables")]
-    public float spreadDecrease;
-    public float randSpawnRange;
+    public float spreadDecrease; //
+    public float randSpawnRange; //
     public int ChildrenSpawned;
     public int MaxAmmountOfChildren;
 

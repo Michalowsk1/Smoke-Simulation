@@ -1,50 +1,36 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI;
 
 public class VariableController : MonoBehaviour
 {
     RectTransform rect;
     [SerializeField] private TextMeshProUGUI variableValue;
-    [SerializeField] private GameObject selectedSmokeSource;
     [SerializeField] private GameObject scaler;
+    [SerializeField] private ScalerRotationChecker scalerScript;
     [SerializeField] private string variableName;
     [SerializeField] private string variableDescription;
     void Start()
     {
-        
+        scalerScript = scaler.GetComponent<ScalerRotationChecker>();
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        ManageSelection();
-        if (selectedSmokeSource != null)
+        if (SystemManager.selectedSmoke != null)
         {
             ChangeValues();
             UpdateValues();
         }
+
+        UpdateSystems();
     }
 
-    void ManageSelection()
-    {
-        Vector3 worldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        RaycastHit2D ray = Physics2D.Raycast(worldPos, Vector2.zero);
-
-        if (Input.GetMouseButton(0) && !SystemManager.simulationRunning)
-        {
-            if (ray.collider != null && ray.collider.tag == "Smoke")
-            {
-                selectedSmokeSource = ray.collider.gameObject;
-            }
-
-        }
-    }
 
     void UpdateValues()
     {
-        var smokeClass = selectedSmokeSource.GetComponent<SmokeClassUser>();
+        var smokeClass = SystemManager.selectedSmoke.GetComponent<SmokeClassUser>();
         switch (variableName)
         {
             case ("Randomness of Spread"):
@@ -75,7 +61,7 @@ public class VariableController : MonoBehaviour
     void ChangeValues()
     {
         rect = scaler.gameObject.GetComponent<RectTransform>();
-        var smokeClass = selectedSmokeSource.GetComponent<SmokeClassUser>();
+        var smokeClass = SystemManager.selectedSmoke.GetComponent<SmokeClassUser>();
         switch (variableName)
         {
             case ("Randomness of Spread"):
@@ -102,19 +88,12 @@ public class VariableController : MonoBehaviour
         }
     }
 
-    float GetScaleredValue(float originalValue, float decimalPlaces, RectTransform rect)
+    float GetScaleredValue(float originalValue, int decimalPlaces, RectTransform rect)
     {
         //max and min values of each var will be 4 times greater and less than original value respectively
-        float maxValue = originalValue * 4; float possiblePositiveChange = maxValue - originalValue;
-        float minValue = originalValue / 4; float possibleNegativeChange = originalValue - minValue;
-        float valuePerRotation = 0;
-        float rawRotation = -rect.transform.localEulerAngles.z;
-        float actualRotation = 0;
-
-        if (rawRotation < -180)
-            actualRotation = rawRotation + 360;
-        else
-            actualRotation = rawRotation;
+        float possiblePositiveChange = originalValue * 3.0f; // can be up to 4 times as original therfore (original * 4) - original = original * 3
+        float possibleNegativeChange = originalValue * 0.75f; // same logic
+        float actualRotation = Mathf.DeltaAngle(0, -rect.localEulerAngles.z);
 
         //if i want 0.005 to max at 0.02
         //0.015 changed per 120 degree rotation
@@ -123,10 +102,7 @@ public class VariableController : MonoBehaviour
         //if i want 0.005 to min at 0.00125
         //possibleChange = 0.00375
 
-        if(IsScalarPositive(actualRotation))
-            valuePerRotation = possiblePositiveChange / 120;
-        else
-            valuePerRotation = possibleNegativeChange / 120;
+        float valuePerRotation = actualRotation >= 0 ? possiblePositiveChange / 120 : possibleNegativeChange / 120;
 
         float value = originalValue + (valuePerRotation * actualRotation);
 
@@ -134,11 +110,11 @@ public class VariableController : MonoBehaviour
         return Mathf.Round(value * factor) / factor;
     }
 
-    bool IsScalarPositive(float angle)
+    void UpdateSystems()
     {
-        if (angle >= 0)
-            return true;
-
-        return false;
+        if (SystemManager.selectedSmoke == null)
+            scalerScript.enabled = false;
+        else
+            scalerScript.enabled = true;
     }
 }

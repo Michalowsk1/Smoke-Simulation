@@ -35,19 +35,20 @@ public class SmokeSpawner : MonoBehaviour
 
         if (hit.collider != null && hit.collider.name == "SpawnBorder")
         {
-            if (selectedSmoke == null)
+            if (selectedSmoke == null && !SystemManager.simulationRunning)
             {
                 callSpawn = false;
                 selectedSmoke = Instantiate(SmokeDud, SpawnPosition(GetPercentageOnSpawnGrapth(mousePos)), quaternion.identity);
                 SystemManager.smokes.Add(selectedSmoke);
             }
 
-            selectedSmoke.transform.position = SpawnPosition(GetPercentageOnSpawnGrapth(mousePos));
+            if(selectedSmoke != null)
+                selectedSmoke.transform.position = SpawnPosition(GetPercentageOnSpawnGrapth(mousePos));
         }
     }
     void HandleSpawn()
     {
-        if (!Buttons.SpawnOpen && selectedSmoke != null)
+        if ((!Buttons.SpawnOpen && selectedSmoke != null) || SystemManager.simulationRunning)
             Destroy(selectedSmoke);
 
         if (callSpawn && selectedSmoke != null)

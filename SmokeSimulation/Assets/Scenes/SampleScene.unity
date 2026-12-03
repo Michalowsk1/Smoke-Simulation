@@ -397,7 +397,9 @@ MonoBehaviour:
   SpawnContents: {fileID: 1201282355}
   GraphSpawner: {fileID: 2072805969}
   VariableContents: {fileID: 941717184}
+  VariableContentsButton: {fileID: 2026455760}
   ExtraContents: {fileID: 0}
+  ExtraContentsButton: {fileID: 0}
   Contents:
   - {fileID: 1201282355}
   - {fileID: 941717184}
@@ -1166,8 +1168,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Value
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6e49eaea3acd8c440881d1bb7bb9099b, type: 2}
+  m_sharedMaterial: {fileID: 1683791933529518546, guid: 6e49eaea3acd8c440881d1bb7bb9099b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1191,7 +1193,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 29.95
+  m_fontSize: 32.85
   m_fontSizeBase: 22
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1412,6 +1414,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e3e61f78a5d58a4fb98ef46b486155d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SystemManager
+  buttons: {fileID: 183931410}
 --- !u!1 &564511944
 GameObject:
   m_ObjectHideFlags: 0
@@ -2305,8 +2308,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VariableController
   variableValue: {fileID: 492284706}
-  selectedSmokeSource: {fileID: 0}
   scaler: {fileID: 1788011237}
+  scalerScript: {fileID: 0}
   variableName: Randomness of Spread
   variableDescription: 
 --- !u!1 &1403944123

@@ -4,8 +4,8 @@ using UnityEngine.EventSystems;
 
 public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IDragHandler
 {
+    RectTransform rect;
     private bool isHolding = false;
-    private Vector2 currentPos;
     private Vector2 startingPos;
     private float changeInXPos;
     private float rotationSensitivity;
@@ -19,6 +19,7 @@ public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointe
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        rect = GetComponent<RectTransform>();
         minScalerRotation = -120;
         maxScalerRotation = 120;
         rotationSensitivity = 2;
@@ -36,7 +37,7 @@ public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointe
     {
         startingPos = eventData.position;
 
-        initialZRotation = transform.localEulerAngles.z;
+        initialZRotation = Mathf.DeltaAngle(0, rect.eulerAngles.z);
 
         isHolding = true;
     }
@@ -55,6 +56,7 @@ public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointe
 
     public void OnPointerUp(PointerEventData eventData)
     {
+
         isHolding = false;
     }
 }

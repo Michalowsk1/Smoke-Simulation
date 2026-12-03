@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Buttons : MonoBehaviour
 {
@@ -7,7 +8,9 @@ public class Buttons : MonoBehaviour
     [SerializeField] GameObject SpawnContents;
     [SerializeField] GameObject GraphSpawner;
     [SerializeField] GameObject VariableContents;
+    [SerializeField] Button VariableContentsButton;
     [SerializeField] GameObject ExtraContents;
+    [SerializeField] Button ExtraContentsButton;
 
     [SerializeField] GameObject[] Contents;
 
@@ -15,12 +18,13 @@ public class Buttons : MonoBehaviour
     void Start()
     {
         SpawnOpen = false;
+        OpenSpawnTab();
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        
+        ManageTabAccess();
     }
 
     public void SpawnSmoke()
@@ -58,5 +62,19 @@ public class Buttons : MonoBehaviour
             SpawnOpen = false;
         }
         selected.SetActive(true);
+    }
+
+    public void ManageTabAccess()
+    {
+        if(SystemManager.selectedSmoke == null)
+        {
+            VariableContentsButton.interactable = false;
+            //ExtraContentsButton.enabled = false;
+        }
+        else
+        {
+            VariableContentsButton.interactable = true;
+            //ExtraContentsButton.enabled = true;
+        }
     }
 }

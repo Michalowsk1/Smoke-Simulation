@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Buttons : MonoBehaviour
 {
+    public static bool SpawnOpen;
     [SerializeField] GameObject SpawnContents;
     [SerializeField] GameObject GraphSpawner;
     [SerializeField] GameObject VariableContents;
@@ -13,7 +14,7 @@ public class Buttons : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        SpawnOpen = false;
     }
 
     // Update is called once per frame
@@ -35,6 +36,7 @@ public class Buttons : MonoBehaviour
     public void OpenSpawnTab()
     {
         ManangeTabChange(SpawnContents);
+        SpawnOpen = true;
         GraphSpawner.SetActive(true);
     }
 
@@ -53,6 +55,7 @@ public class Buttons : MonoBehaviour
         foreach(GameObject go in Contents)
         {
             go.SetActive(false);
+            SpawnOpen = false;
         }
         selected.SetActive(true);
     }

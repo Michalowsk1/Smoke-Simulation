@@ -47,6 +47,9 @@ public class SmokeSpawner : MonoBehaviour
     }
     void HandleSpawn()
     {
+        if (!Buttons.SpawnOpen && selectedSmoke != null)
+            Destroy(selectedSmoke);
+
         if (callSpawn && selectedSmoke != null)
         {
             Instantiate(Smoke, selectedSmoke.transform.position, quaternion.identity);

@@ -50,13 +50,14 @@ public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointe
 
             currentRotation = Mathf.Clamp(initialZRotation + changeInXPos, minScalerRotation, maxScalerRotation);
 
+            SystemManager.selectedSmoke.GetComponent<SmokeClass>().ammountRotated = currentRotation;
+
             transform.localEulerAngles = new Vector3(0, 0, currentRotation);
         }
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
-
         isHolding = false;
     }
 }

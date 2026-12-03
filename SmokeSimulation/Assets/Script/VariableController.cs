@@ -65,7 +65,7 @@ public class VariableController : MonoBehaviour
         switch (variableName)
         {
             case ("Randomness of Spread"):
-                smokeClass.randRange = GetScaleredValue(0.005f, 5, rect);
+                smokeClass.randRange = GetScaleredValue(0.005f, 5, rect, smokeClass.ammountRotated);
                 break;
 
             case ("Velocity Adjuster"):
@@ -88,8 +88,9 @@ public class VariableController : MonoBehaviour
         }
     }
 
-    float GetScaleredValue(float originalValue, int decimalPlaces, RectTransform rect)
+    float GetScaleredValue(float originalValue, int decimalPlaces, RectTransform rect, float currRotation)
     {
+        rect.localEulerAngles = new Vector3 (0, 0, currRotation);
         //max and min values of each var will be 4 times greater and less than original value respectively
         float possiblePositiveChange = originalValue * 3.0f; // can be up to 4 times as original therfore (original * 4) - original = original * 3
         float possibleNegativeChange = originalValue * 0.75f; // same logic
@@ -104,10 +105,10 @@ public class VariableController : MonoBehaviour
 
         float valuePerRotation = actualRotation >= 0 ? possiblePositiveChange / 120 : possibleNegativeChange / 120;
 
-        float value = originalValue + (valuePerRotation * actualRotation);
+        currRotation = originalValue + (valuePerRotation * actualRotation);
 
         float factor = Mathf.Pow(10f, decimalPlaces);
-        return Mathf.Round(value * factor) / factor;
+        return Mathf.Round(currRotation * factor) / factor;
     }
 
     void UpdateSystems()

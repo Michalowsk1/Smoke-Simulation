@@ -27,6 +27,8 @@ public class SmokeClass : MonoBehaviour
     public int ChildrenSpawned;
     public int MaxAmmountOfChildren;
 
+    public float ammountRotated;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

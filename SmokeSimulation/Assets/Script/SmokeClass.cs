@@ -29,6 +29,9 @@ public class SmokeClass : MonoBehaviour
 
     public float randDirAmmountRotated;
     public float VelAdjusterAmmountRotated;
+    public float alphaDecreaserIncrementAmmountRotated;
+    public float spreadDecreaseAmmountRotated;
+    public float randSpawnRangeAmmountRotated;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

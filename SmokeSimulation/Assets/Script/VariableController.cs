@@ -43,15 +43,18 @@ public class VariableController : MonoBehaviour
                 break;
 
             case ("Alpha Decreaser Increment"):
-                variableValue.text = smokeClass.randRange.ToString();
+                smokeClass.alphaDecreaserIncrement = GetScaleredValue(0.25f, 4, rect, smokeClass.alphaDecreaserIncrementAmmountRotated);
+                variableValue.text = smokeClass.alphaDecreaserIncrement.ToString();
                 break;
 
             case ("Alpha Decrease Per Spread"):
-                variableValue.text = smokeClass.randRange.ToString();
+                smokeClass.spreadDecrease = GetScaleredValue(0.01f, 4, rect, smokeClass.spreadDecreaseAmmountRotated);
+                variableValue.text = smokeClass.spreadDecrease.ToString();
                 break;
 
             case ("Randomess of Spawn"):
-                variableValue.text = smokeClass.randRange.ToString();
+                smokeClass.randSpawnRange = GetScaleredValue(0.0001f, 6, rect, smokeClass.randSpawnRangeAmmountRotated);
+                variableValue.text = smokeClass.randSpawnRange.ToString();
                 break;
 
 

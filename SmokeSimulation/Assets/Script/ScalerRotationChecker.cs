@@ -22,6 +22,9 @@ public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointe
     {
         randRange,
         velAdjuster,
+        alphaDecreaseIncrement,
+        alphaSpreadDecrease,
+        randSpawnRange
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -62,6 +65,18 @@ public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointe
             case ("Velocity Adjuster"):
                 CalculateNewAngle(eventData, smoke, SmokeVariables.velAdjuster);
                 break;
+
+            case ("Alpha Decreaser Increment"):
+                CalculateNewAngle(eventData, smoke, SmokeVariables.alphaDecreaseIncrement);
+                break;
+
+            case ("Alpha Decrease Per Spread"):
+                CalculateNewAngle(eventData, smoke, SmokeVariables.alphaSpreadDecrease);
+                break;
+
+            case ("Randomess of Spawn"):
+                CalculateNewAngle(eventData, smoke, SmokeVariables.randSpawnRange);
+                break;
         }
     }
 
@@ -78,13 +93,13 @@ public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointe
 
             currentRotation = Mathf.Clamp(initialZRotation + changeInXPos, minScalerRotation, maxScalerRotation);
 
-            Test(smokeClass, smokeVar, currentRotation);
+            TrackRotatedValues(smokeClass, smokeVar, currentRotation);
 
             transform.localEulerAngles = new Vector3(0, 0, currentRotation);
         }
     }
 
-    public void Test(SmokeClass smokeClass, SmokeVariables smokeVar, float currentRotation)
+    public void TrackRotatedValues(SmokeClass smokeClass, SmokeVariables smokeVar, float currentRotation)
     {
         switch (smokeVar)
         {
@@ -94,6 +109,18 @@ public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointe
 
             case (SmokeVariables.velAdjuster):
                 smokeClass.VelAdjusterAmmountRotated = currentRotation;
+                break;
+
+            case (SmokeVariables.alphaDecreaseIncrement):
+                smokeClass.alphaDecreaserIncrementAmmountRotated = currentRotation;
+                break;
+
+            case (SmokeVariables.alphaSpreadDecrease):
+                smokeClass.spreadDecreaseAmmountRotated = currentRotation;
+                break;
+
+            case (SmokeVariables.randSpawnRange):
+                smokeClass.randSpawnRangeAmmountRotated = currentRotation;
                 break;
         }
     }

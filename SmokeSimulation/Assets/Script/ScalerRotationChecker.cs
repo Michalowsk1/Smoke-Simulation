@@ -1,9 +1,12 @@
+using System.Runtime.InteropServices.WindowsRuntime;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IDragHandler
 {
+    [SerializeField] private string varName;
+
     RectTransform rect;
     private bool isHolding = false;
     private Vector2 startingPos;
@@ -15,6 +18,11 @@ public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointe
     float maxScalerRotation;
     float minScalerRotation;
 
+    public enum SmokeVariables
+    {
+        randRange,
+        velAdjuster,
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -44,15 +52,16 @@ public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointe
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (isHolding)
+        SmokeClass smoke = SystemManager.selectedSmoke.GetComponent<SmokeClass>();
+        switch(varName)
         {
-            changeInXPos = (startingPos.x - eventData.position.x) / rotationSensitivity;
+            case ("Randomness of Spread"):
+                CalculateNewAngle(eventData, smoke, SmokeVariables.randRange);
+                break;
 
-            currentRotation = Mathf.Clamp(initialZRotation + changeInXPos, minScalerRotation, maxScalerRotation);
-
-            SystemManager.selectedSmoke.GetComponent<SmokeClass>().ammountRotated = currentRotation;
-
-            transform.localEulerAngles = new Vector3(0, 0, currentRotation);
+            case ("Velocity Adjuster"):
+                CalculateNewAngle(eventData, smoke, SmokeVariables.velAdjuster);
+                break;
         }
     }
 
@@ -60,4 +69,33 @@ public class ScalerRotationChecker : MonoBehaviour, IPointerDownHandler, IPointe
     {
         isHolding = false;
     }
+
+    public void CalculateNewAngle(PointerEventData eventData, SmokeClass smokeClass, SmokeVariables smokeVar)
+    {
+        if (isHolding)
+        {
+            changeInXPos = (startingPos.x - eventData.position.x) / rotationSensitivity;
+
+            currentRotation = Mathf.Clamp(initialZRotation + changeInXPos, minScalerRotation, maxScalerRotation);
+
+            Test(smokeClass, smokeVar, currentRotation);
+
+            transform.localEulerAngles = new Vector3(0, 0, currentRotation);
+        }
+    }
+
+    public void Test(SmokeClass smokeClass, SmokeVariables smokeVar, float currentRotation)
+    {
+        switch (smokeVar)
+        {
+            case(SmokeVariables.randRange):
+                smokeClass.randDirAmmountRotated = currentRotation;
+                break;
+
+            case (SmokeVariables.velAdjuster):
+                smokeClass.VelAdjusterAmmountRotated = currentRotation;
+                break;
+        }
+    }
+
 }

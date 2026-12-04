@@ -21,41 +21,9 @@ public class VariableController : MonoBehaviour
         if (SystemManager.selectedSmoke != null)
         {
             ChangeValues();
-            UpdateValues();
         }
 
         UpdateSystems();
-    }
-
-
-    void UpdateValues()
-    {
-        var smokeClass = SystemManager.selectedSmoke.GetComponent<SmokeClassUser>();
-        switch (variableName)
-        {
-            case ("Randomness of Spread"):
-                variableValue.text = smokeClass.randRange.ToString();
-                break;
-
-            case ("Velocity Adjuster"):
-                variableValue.text = smokeClass.randRange.ToString();
-                break;
-
-            case ("Alpha Decreaser Increment"):
-                variableValue.text = smokeClass.randRange.ToString();
-                break;
-
-            case ("Alpha Decrease Per Spread"):
-                variableValue.text = smokeClass.randRange.ToString();
-                break;
-
-            case ("Randomess of Spawn"):
-                variableValue.text = smokeClass.randRange.ToString();
-                break;
-
-
-        }
-
     }
 
     void ChangeValues()
@@ -65,11 +33,13 @@ public class VariableController : MonoBehaviour
         switch (variableName)
         {
             case ("Randomness of Spread"):
-                smokeClass.randRange = GetScaleredValue(0.005f, 5, rect, smokeClass.ammountRotated);
+                smokeClass.randRange = GetScaleredValue(0.005f, 5, rect, smokeClass.randDirAmmountRotated);
+                variableValue.text = smokeClass.randRange.ToString();
                 break;
 
             case ("Velocity Adjuster"):
-                variableValue.text = smokeClass.randRange.ToString();
+                smokeClass.velAdjuster = GetScaleredValue(0.05f, 4, rect, smokeClass.VelAdjusterAmmountRotated);
+                variableValue.text = smokeClass.velAdjuster.ToString();
                 break;
 
             case ("Alpha Decreaser Increment"):

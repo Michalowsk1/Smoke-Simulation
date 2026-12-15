@@ -119,6 +119,14 @@ MonoBehaviour:
   randSpawnRange: 0.0001
   ChildrenSpawned: 0
   MaxAmmountOfChildren: 6
+  randDirAmmountRotated: 0
+  VelAdjusterAmmountRotated: 0
+  alphaDecreaserIncrementAmmountRotated: 0
+  spreadDecreaseAmmountRotated: 0
+  randSpawnRangeAmmountRotated: 0
+  material: {fileID: 0}
+  limit: 100
+  particleCount: 0
   AmmountOfSmokeNearby: 0
 --- !u!58 &5036966508167726190
 CircleCollider2D:

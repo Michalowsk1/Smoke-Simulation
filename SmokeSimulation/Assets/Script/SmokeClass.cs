@@ -1,5 +1,5 @@
-using System.Linq;
-using Unity.VisualScripting;
+using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class SmokeClass : MonoBehaviour
@@ -33,22 +33,84 @@ public class SmokeClass : MonoBehaviour
     public float spreadDecreaseAmmountRotated;
     public float randSpawnRangeAmmountRotated;
 
+    #region
+    [Header("GPUInstancing")]
+    public Material material;
+
+    List<Particle> instances = new List<Particle>();
+    List<Matrix4x4> matrices = new List<Matrix4x4>();
+    RenderParams rp;
+    Mesh mesh;
+
+    public int limit = 100;
+    public int particleCount;
+    public struct Particle
+    {
+        public Vector3 position;
+        public Vector2 windInfluence;
+    }
+
+    #endregion
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    void SetUpMeshesAndParams()
+    {
+        if (mesh == null)
+        {
+            GameObject primitive = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            mesh = primitive.GetComponent<MeshFilter>().sharedMesh;
+            Destroy(primitive);
+        }
+
+        material.enableInstancing = true;
+
+        rp = new RenderParams(material);
+        rp.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        rp.receiveShadows = false;
+
+        for (int i = 0; i < limit; i++)
+        {
+            instances.Add(new Particle { position = new Vector3(-6, 2, -3), windInfluence = new Vector2(0, 0) });
+            SystemManager.smokes.Add(Smoke);
+        }
+    }
+
+    void ParticleBehaviour()
+    {
+        matrices.Clear();
+
+        for(int i = 0; i < instances.Count; i++)
+        {
+            Particle particle = instances[i];
+
+            particle.position += new Vector3(UnityEngine.Random.Range(0, 0.005f), UnityEngine.Random.Range(-0.005f, 0.005f), 0);
+
+            instances[i] = particle;
+
+            matrices.Add(Matrix4x4.TRS(particle.position, Quaternion.identity, Vector3.one * 0.02f));
+        }
+        Graphics.RenderMeshInstanced(rp, mesh, 0, matrices);
+
+    }
     void Start()
     {
-
+        particleCount = 0;
+        SetUpMeshesAndParams();
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+    void Update()
     {
-
+        if(SystemManager.simulationRunning)
+        ParticleBehaviour();
     }
+
 
     public void SetUpBodiesAndValues()
     {
-        minVel = 0.001f;
-        velAdjuster = 0.005f;
+        minVel = 0f;
+        velAdjuster = 0.05f;
 
 
         randRange = 0.005f; //which direction it moves
@@ -58,9 +120,9 @@ public class SmokeClass : MonoBehaviour
         alphaDecreaser = 0.0025f; //based off movement speed
         alphaDecreaserIncrement = 0.0075f;
 
-        spreadDecrease = 0.0075f; //how much alpha is decreased from new smoke particle
+        spreadDecrease = 0.1f; //how much alpha is decreased from new smoke particle
         ChildrenSpawned = 0;
-        MaxAmmountOfChildren = 10;
+        MaxAmmountOfChildren = 6;
     }
 
     public void ManageTransparency(SpriteRenderer sp)
@@ -68,13 +130,13 @@ public class SmokeClass : MonoBehaviour
         currAlpha = sp.color.a - alphaDecreaser;
         sp.color = new Color(1, 1, 1, currAlpha);
 
-        alphaDecreaser = (alphaDecreaserIncrement * GetMagnitude(xVel, yVel) + Random.Range(0,0.001f));
+        alphaDecreaser = (alphaDecreaserIncrement * GetMagnitude(xVel, yVel) + UnityEngine.Random.Range(0, 0.001f));
     }
 
     public void ManageMovement()
     {
-        float randomnessX = Random.Range(0, randRange);
-        float randomnessY = Random.Range(0, randRange);
+        float randomnessX = UnityEngine.Random.Range(0, randRange);
+        float randomnessY = UnityEngine.Random.Range(0, randRange);
 
         xVel = xVel + WindSystem.windInfluence.x;
         yVel = yVel + WindSystem.windInfluence.y;
@@ -82,15 +144,15 @@ public class SmokeClass : MonoBehaviour
         transform.position = CalculateNewPos(new Vector3(randomnessX, randomnessY, -3));
     }
 
-    public void ManageSpread(SpriteRenderer sp , int ammountOfSmokeNearby)
+    public void ManageSpread(SpriteRenderer sp, int ammountOfSmokeNearby)
     {
         if (sp.color.a > 0.15)
         {
-            GameObject newSmoke = Instantiate(Smoke, new Vector3(transform.position.x + Random.Range(-randSpawnRange, randSpawnRange), transform.position.y + Random.Range(-randSpawnRange, randSpawnRange), -3), Quaternion.identity);
-            if(ammountOfSmokeNearby <= 5)
+            GameObject newSmoke = Instantiate(Smoke, new Vector3(transform.position.x + UnityEngine.Random.Range(-randSpawnRange, randSpawnRange), transform.position.y + UnityEngine.Random.Range(-randSpawnRange, randSpawnRange), -3), Quaternion.identity);
+            if (ammountOfSmokeNearby <= 5)
                 currAlpha = currAlpha - spreadDecrease;
             else
-                currAlpha = currAlpha - (alphaDecreaser /  ammountOfSmokeNearby);
+                currAlpha = currAlpha - (alphaDecreaser / ammountOfSmokeNearby);
 
             SpriteRenderer newSp = newSmoke.GetComponent<SpriteRenderer>();
             newSp.color = new Color(1, 1, 1, currAlpha);
@@ -111,19 +173,19 @@ public class SmokeClass : MonoBehaviour
         return Mathf.Sqrt((x * x) + (y * y));
     }
 
-    public void SetMinVelocities() 
+    public void SetMinVelocities()
     {
-        if(xVel < minVel)
+        if (xVel < minVel)
             xVel = minVel;
 
-        if(yVel < minVel)
+        if (yVel < minVel)
             yVel = minVel;
     }
 
     public Vector3 CalculateNewPos(Vector2 random)
     {
 
-        if(WindSystem.windInfluence.x < 0)
+        if (WindSystem.windInfluence.x < 0)
             transform.position = new Vector3(transform.position.x + xVel - random.x, transform.position.y, -3);
         else
             transform.position = new Vector3(transform.position.x + xVel + random.x, transform.position.y, -3);

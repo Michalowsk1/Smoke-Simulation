@@ -22,6 +22,7 @@ public class SmokeClass : MonoBehaviour
     public float alphaDecreaserIncrement; //
 
     [Header("Sreading Variables")]
+    public Vector2 Acceleration;
     public float spreadDecrease; //
     public float randSpawnRange; //
     public int ChildrenSpawned;
@@ -48,8 +49,10 @@ public class SmokeClass : MonoBehaviour
     {
         public Vector3 position;
         public Vector2 windInfluence;
+        public Vector2 acceleration;
 
         public float RandomnessOfSpread;
+        public float lifetime;
     }
 
     #endregion
@@ -73,7 +76,7 @@ public class SmokeClass : MonoBehaviour
 
         for (int i = 0; i < limit; i++)
         {
-            instances.Add(new Particle { position = new Vector3(-4, 2, -3), windInfluence = new Vector2(0, 0) });
+            instances.Add(new Particle { position = new Vector3(-4, 2, -3), windInfluence = new Vector2(0, 0), lifetime = 1 });
             SystemManager.smokes.Add(Smoke);
         }
     }
@@ -82,17 +85,26 @@ public class SmokeClass : MonoBehaviour
     {
         matrices.Clear();
 
-        for(int i = 0; i < instances.Count; i++)
+        for (int i = 0; i < instances.Count; i++)
         {
             Particle particle = instances[i];
 
-            particle.position = CalculateNewPos(particle.position, GetRandomValues());
+            if (particle.lifetime < 0)
+            {
+                instances.Remove(particle);
+                continue;
+            }
+
+            particle.lifetime -= 0.005f;
+
+            particle.position = CalculateNewPos(particle.position, GetWindInfluencedValues());
 
             instances[i] = particle;
 
             matrices.Add(Matrix4x4.TRS(particle.position, Quaternion.identity, Vector3.one * 0.02f));
         }
-        Graphics.RenderMeshInstanced(rp, mesh, 0, matrices);
+        if (matrices.Count > 0)
+            Graphics.RenderMeshInstanced(rp, mesh, 0, matrices);
 
     }
     void Start()
@@ -107,7 +119,7 @@ public class SmokeClass : MonoBehaviour
         if(SystemManager.simulationRunning)
         ParticleBehaviour();
 
-        Debug.Log(WindSystem.windInfluence);
+
     }
 
 
@@ -137,12 +149,15 @@ public class SmokeClass : MonoBehaviour
         alphaDecreaser = (alphaDecreaserIncrement * GetMagnitude(xVel, yVel) + UnityEngine.Random.Range(0, 0.001f));
     }
 
-    public Vector2 GetRandomValues()
+    public Vector4 GetWindInfluencedValues()
     {
-        float randomnessX = UnityEngine.Random.Range(-randRange, randRange);
-        float randomnessY = UnityEngine.Random.Range(-randRange, randRange);
+        float randomnessX = UnityEngine.Random.Range(0, randRange);
+        float randomnessY = UnityEngine.Random.Range(0, randRange);
 
-        return new Vector2(randomnessX, randomnessY);
+        Acceleration.x += randomnessX * Time.deltaTime *  UIBehaviour.windInfluence.x; 
+        Acceleration.y += randomnessY * Time.deltaTime * UIBehaviour.windInfluence.y;
+
+        return new Vector4(Acceleration.x, Acceleration.y, randomnessX, randomnessY);
     }
 
     public void ManageSpread(SpriteRenderer sp, int ammountOfSmokeNearby)
@@ -183,12 +198,10 @@ public class SmokeClass : MonoBehaviour
             yVel = minVel;
     }
 
-    public Vector3 CalculateNewPos(Vector3 originalPos, Vector2 random)
+    public Vector3 CalculateNewPos(Vector3 originalPos, Vector4 influence)
     {
-            transform.position = new Vector3(originalPos.x + WindSystem.windInfluence.x + random.x, originalPos.y + WindSystem.windInfluence.y + random.y, -3);
+        transform.position = new Vector3(originalPos.x + influence.x + influence.z, originalPos.y + influence.y + influence.w, -3);
 
         return transform.position;
-
-
     }
 }

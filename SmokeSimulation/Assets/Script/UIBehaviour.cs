@@ -12,8 +12,10 @@ public class UIBehaviour : MonoBehaviour
     [SerializeField] private TextMeshProUGUI windIntensityText;
     [SerializeField] private Slider directionSlider;
     [SerializeField] private Slider IntensitySlider;
-    public static Vector2 windUIArrowDir;
-    public static float windIntensityScalar;
+    public Vector2 windUIArrowDir;
+    public float windIntensityScalar;
+
+    public static Vector2 windInfluence;
     #endregion
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -24,7 +26,7 @@ public class UIBehaviour : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        Debug.Log(CalculateWindInfluence(CalculateWindVariables().Item1, CalculateWindVariables().Item2, CalculateWindVariables().Item3));
+        windInfluence = CalculateWindInfluence(CalculateWindVariables().Item1, CalculateWindVariables().Item2, CalculateWindVariables().Item3);
     }
 
     (float, float, float) CalculateWindVariables()

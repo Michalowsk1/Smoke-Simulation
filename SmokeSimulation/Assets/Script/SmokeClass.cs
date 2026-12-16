@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Unity.Mathematics;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 
 public class SmokeClass : MonoBehaviour
@@ -37,18 +38,21 @@ public class SmokeClass : MonoBehaviour
     #region
     [Header("GPUInstancing")]
     public Material material;
-
+    public static int batchSize = 1023;
     public static List<Particle> instances = new List<Particle>();
-    List<Matrix4x4> matrices = new List<Matrix4x4>();
+    Matrix4x4[] matrices = new Matrix4x4[batchSize];
     RenderParams rp;
     Mesh mesh;
+    Vector2 SmokeSize;
 
     public int limit = 100;
     public int particleCount;
+
     public struct Particle
     {
+        public SmokeClass script;
+
         public Vector3 position;
-        public Vector2 windInfluence;
         public Vector2 acceleration;
 
         public float RandomnessOfSpread;
@@ -61,6 +65,8 @@ public class SmokeClass : MonoBehaviour
 
     void SetUpMeshesAndParams()
     {
+
+        SmokeSize = Vector2.one * 0.02f;
         if (mesh == null)
         {
             GameObject primitive = GameObject.CreatePrimitive(PrimitiveType.Sphere);
@@ -75,39 +81,48 @@ public class SmokeClass : MonoBehaviour
         rp.receiveShadows = false;
     }
 
-    public static void SpawnSmokes(GameObject smoke, int limit)
+    public static void SpawnSmokes(GameObject smoke, int limit, GameObject selectedSmoke)
     {
         for (int i = 0; i < limit; i++)
         {
-            instances.Add(new Particle { position = smoke.transform.position, windInfluence = new Vector2(0, 0), lifetime = 1 });
+            instances.Add(new Particle { script = selectedSmoke.GetComponent<SmokeClass>(), acceleration = new Vector2(0,0), position = smoke.transform.position, lifetime = 1 });
         }
     }
 
+
     void ParticleBehaviour()
     {
-        matrices.Clear();
-
         for (int i = 0; i < instances.Count; i++)
         {
             Particle particle = instances[i];
 
             if (particle.lifetime < 0)
             {
-                instances.Remove(particle);
+                int last = instances.Count - 1;
+                instances[i] = instances[last];
+                instances.RemoveAt(last);
                 continue;
             }
 
             particle.lifetime -= 0.005f;
 
-            particle.position = CalculateNewPos(particle.position, GetWindInfluencedValues());
+            particle.position = CalculateNewPos(particle.position, GetWindInfluencedValues(particle.script.randRange, particle.acceleration));
 
             instances[i] = particle;
 
-            matrices.Add(Matrix4x4.TRS(particle.position, Quaternion.identity, Vector3.one * 0.02f));
         }
-        if (matrices.Count > 0)
-            Graphics.RenderMeshInstanced(rp, mesh, 0, matrices);
+        for (int offset = 0; offset < instances.Count; offset += 511)
+        {
+            int count = Mathf.Min(511, instances.Count - offset);
 
+            for (int i = 0; i < count; i++)
+            {
+                matrices[i] = Matrix4x4.TRS(instances[offset + i].position, quaternion.identity, SmokeSize);
+            }
+
+
+            Graphics.RenderMeshInstanced(rp, mesh, 0, matrices, count);
+        }
     }
     void Start()
     {
@@ -120,6 +135,8 @@ public class SmokeClass : MonoBehaviour
     {
         if(SystemManager.simulationRunning)
         ParticleBehaviour();
+
+        ResetAcceleration();
     }
 
 
@@ -149,15 +166,15 @@ public class SmokeClass : MonoBehaviour
         alphaDecreaser = (alphaDecreaserIncrement * GetMagnitude(xVel, yVel) + UnityEngine.Random.Range(0, 0.001f));
     }
 
-    public Vector4 GetWindInfluencedValues()
+    public Vector4 GetWindInfluencedValues(float randRange, Vector2 acceleration)
     {
         float randomnessX = UnityEngine.Random.Range(0, randRange);
         float randomnessY = UnityEngine.Random.Range(0, randRange);
 
-        Acceleration.x += randomnessX * Time.deltaTime *  UIBehaviour.windInfluence.x; 
-        Acceleration.y += randomnessY * Time.deltaTime * UIBehaviour.windInfluence.y;
+        acceleration.x += randomnessX * Time.deltaTime *  UIBehaviour.windInfluence.x; 
+        acceleration.y += randomnessY * Time.deltaTime * UIBehaviour.windInfluence.y;
 
-        return new Vector4(Acceleration.x, Acceleration.y, randomnessX, randomnessY);
+        return new Vector4(acceleration.x, acceleration.y, randomnessX, randomnessY);
     }
 
     public void ManageSpread(SpriteRenderer sp, int ammountOfSmokeNearby)
@@ -203,5 +220,11 @@ public class SmokeClass : MonoBehaviour
         transform.position = new Vector3(originalPos.x + influence.x + influence.z, originalPos.y + influence.y + influence.w, -3);
 
         return transform.position;
+    }
+
+    public void ResetAcceleration()
+    {
+        if(instances.Count == 0)
+            Acceleration = new Vector2 (0, 0);
     }
 }

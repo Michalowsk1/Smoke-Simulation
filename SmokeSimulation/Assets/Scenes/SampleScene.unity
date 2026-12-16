@@ -1426,7 +1426,6 @@ MonoBehaviour:
   SpawnGraph: {fileID: 222687744}
   SimulationWindow: {fileID: 1019281029}
   Smoke: {fileID: 4105944772205854472, guid: 1b5980f5cd92b3242811030f38bcd8d2, type: 3}
-  SmokeDud: {fileID: 4105944772205854472, guid: 1b5980f5cd92b3242811030f38bcd8d2, type: 3}
   savedSpawnDir: {x: 0, y: 0, z: 0}
 --- !u!114 &519420034
 MonoBehaviour:

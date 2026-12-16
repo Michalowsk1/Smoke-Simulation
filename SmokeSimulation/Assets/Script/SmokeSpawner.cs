@@ -56,7 +56,7 @@ public class SmokeSpawner : MonoBehaviour
         if (callSpawn && selectedSmoke != null)
         {
             GameObject dud = Instantiate(Smoke, selectedSmoke.transform.position, quaternion.identity);
-            SmokeClass.SpawnSmokes(dud, 1000);
+            SmokeClass.SpawnSmokes(dud, 10000, dud);
             Destroy(selectedSmoke);
             toDestroy.Add(dud);
         }

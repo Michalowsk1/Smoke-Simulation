@@ -100,7 +100,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4105944772205854472}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2fd794c519ac1ed41b74a10b8b085172, type: 3}
   m_Name: 
@@ -115,6 +115,7 @@ MonoBehaviour:
   velAdjuster: 0.05
   currAlpha: 0
   alphaDecreaserIncrement: 0.25
+  Acceleration: {x: 0, y: 0}
   spreadDecrease: 0.1
   randSpawnRange: 0.0001
   ChildrenSpawned: 0

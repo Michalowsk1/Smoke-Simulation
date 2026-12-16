@@ -1,14 +1,14 @@
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.EventSystems;
+using System.Collections.Generic;
 
 public class SmokeSpawner : MonoBehaviour
 {
+    List<GameObject> toDestroy = new List<GameObject>();
     public static bool callSpawn;
     [SerializeField] private GameObject SpawnGraph;
     [SerializeField] private GameObject SimulationWindow;
     [SerializeField] private GameObject Smoke;
-    [SerializeField] private GameObject SmokeDud;
     public Vector3 savedSpawnDir;
     private GameObject selectedSmoke;
     private Vector3 mousePos;
@@ -27,6 +27,9 @@ public class SmokeSpawner : MonoBehaviour
         }
 
         HandleSpawn();
+
+        if (SystemManager.simulationRunning)
+            DestroyOnStart(toDestroy);
     }
 
     void SpawnInSimWindow()
@@ -38,8 +41,7 @@ public class SmokeSpawner : MonoBehaviour
             if (selectedSmoke == null && !SystemManager.simulationRunning)
             {
                 callSpawn = false;
-                selectedSmoke = Instantiate(SmokeDud, SpawnPosition(GetPercentageOnSpawnGrapth(mousePos)), quaternion.identity);
-                SystemManager.smokes.Add(selectedSmoke);
+                selectedSmoke = Instantiate(Smoke, SpawnPosition(GetPercentageOnSpawnGrapth(mousePos)), quaternion.identity);
             }
 
             if(selectedSmoke != null)
@@ -53,10 +55,17 @@ public class SmokeSpawner : MonoBehaviour
 
         if (callSpawn && selectedSmoke != null)
         {
-            Instantiate(Smoke, selectedSmoke.transform.position, quaternion.identity);
-            SystemManager.smokes.Remove(selectedSmoke);
+            GameObject dud = Instantiate(Smoke, selectedSmoke.transform.position, quaternion.identity);
+            SmokeClass.SpawnSmokes(dud, 1000);
             Destroy(selectedSmoke);
+            toDestroy.Add(dud);
         }
+    }
+
+    public void DestroyOnStart(List<GameObject> duds)
+    {
+        foreach (GameObject dud in duds)
+            Destroy(dud);
     }
 
     public static void Spawn()

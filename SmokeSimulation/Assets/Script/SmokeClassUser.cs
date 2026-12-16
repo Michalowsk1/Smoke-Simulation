@@ -23,6 +23,6 @@ public class SmokeClassUser : SmokeClass
 
     private void OnDestroy()
     {
-        SystemManager.smokes.Remove(gameObject);
+        //SystemManager.smokes.Remove(gameObject);
     }
 }

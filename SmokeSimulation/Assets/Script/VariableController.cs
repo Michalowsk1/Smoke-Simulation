@@ -29,7 +29,7 @@ public class VariableController : MonoBehaviour
     void ChangeValues()
     {
         rect = scaler.gameObject.GetComponent<RectTransform>();
-        var smokeClass = SystemManager.selectedSmoke.GetComponent<SmokeClassUser>();
+        var smokeClass = SystemManager.selectedSmoke.GetComponent<SmokeClass>();
         switch (variableName)
         {
             case ("Randomness of Spread"):

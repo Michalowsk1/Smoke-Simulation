@@ -38,7 +38,7 @@ public class SmokeClass : MonoBehaviour
     [Header("GPUInstancing")]
     public Material material;
 
-    List<Particle> instances = new List<Particle>();
+    public static List<Particle> instances = new List<Particle>();
     List<Matrix4x4> matrices = new List<Matrix4x4>();
     RenderParams rp;
     Mesh mesh;
@@ -73,11 +73,13 @@ public class SmokeClass : MonoBehaviour
         rp = new RenderParams(material);
         rp.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         rp.receiveShadows = false;
+    }
 
+    public static void SpawnSmokes(GameObject smoke, int limit)
+    {
         for (int i = 0; i < limit; i++)
         {
-            instances.Add(new Particle { position = new Vector3(-4, 2, -3), windInfluence = new Vector2(0, 0), lifetime = 1 });
-            SystemManager.smokes.Add(Smoke);
+            instances.Add(new Particle { position = smoke.transform.position, windInfluence = new Vector2(0, 0), lifetime = 1 });
         }
     }
 
@@ -118,8 +120,6 @@ public class SmokeClass : MonoBehaviour
     {
         if(SystemManager.simulationRunning)
         ParticleBehaviour();
-
-
     }
 
 

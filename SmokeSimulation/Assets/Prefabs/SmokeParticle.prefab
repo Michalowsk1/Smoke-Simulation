@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 602781450253969269}
   - component: {fileID: 167257230307383469}
   - component: {fileID: 5036966508167726190}
+  - component: {fileID: 3537875639426029516}
   m_Layer: 1
   m_Name: SmokeParticle
   m_TagString: Smoke
@@ -100,7 +101,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4105944772205854472}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2fd794c519ac1ed41b74a10b8b085172, type: 3}
   m_Name: 
@@ -115,6 +116,7 @@ MonoBehaviour:
   velAdjuster: 0.05
   currAlpha: 0
   alphaDecreaserIncrement: 0.25
+  Acceleration: {x: 0, y: 0}
   spreadDecrease: 0.1
   randSpawnRange: 0.0001
   ChildrenSpawned: 0
@@ -164,3 +166,38 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 5
+--- !u!114 &3537875639426029516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4105944772205854472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d222f31cd0c59e4e9383ca25fb8ff80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SmokeClass
+  Smoke: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  randDir: {x: 0, y: 0}
+  randRange: 0
+  xVel: 0
+  yVel: 0
+  minVel: 0
+  velAdjuster: 0
+  currAlpha: 0
+  alphaDecreaserIncrement: 0
+  Acceleration: {x: 0, y: 0}
+  spreadDecrease: 0
+  randSpawnRange: 0
+  ChildrenSpawned: 0
+  MaxAmmountOfChildren: 0
+  randDirAmmountRotated: 0
+  VelAdjusterAmmountRotated: 0
+  alphaDecreaserIncrementAmmountRotated: 0
+  spreadDecreaseAmmountRotated: 0
+  randSpawnRangeAmmountRotated: 0
+  material: {fileID: 2100000, guid: b091ab0951e50964198f463d48a4896b, type: 2}
+  limit: 100
+  particleCount: 0

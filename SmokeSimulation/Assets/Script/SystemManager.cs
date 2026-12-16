@@ -1,9 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 public class SystemManager : MonoBehaviour
 {
-    public static List<GameObject> smokes = new List<GameObject>();
     public static GameObject selectedSmoke;
     public static bool simulationRunning;
     public Buttons buttons;
@@ -17,7 +17,7 @@ public class SystemManager : MonoBehaviour
     {
         ManageSelection();
 
-        if (smokes.Count == 0)
+        if (SmokeClass.instances.Count == 0)
         {
             simulationRunning = false;
         }

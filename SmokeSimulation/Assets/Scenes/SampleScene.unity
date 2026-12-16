@@ -1424,7 +1424,7 @@ MonoBehaviour:
   SpawnGraph: {fileID: 222687744}
   SimulationWindow: {fileID: 1019281029}
   Smoke: {fileID: 4105944772205854472, guid: 1b5980f5cd92b3242811030f38bcd8d2, type: 3}
-  SmokeDud: {fileID: 2409418297719627883, guid: e89a91e6d6cd4d045946ccf29fb7ac12, type: 3}
+  SmokeDud: {fileID: 4105944772205854472, guid: 1b5980f5cd92b3242811030f38bcd8d2, type: 3}
   savedSpawnDir: {x: 0, y: 0, z: 0}
 --- !u!114 &519420034
 MonoBehaviour:
@@ -2183,7 +2183,7 @@ MonoBehaviour:
   Smoke: {fileID: 4105944772205854472, guid: 1b5980f5cd92b3242811030f38bcd8d2, type: 3}
   spriteRenderer: {fileID: 0}
   randDir: {x: 0, y: 0}
-  randRange: 0
+  randRange: 0.005
   xVel: 0
   yVel: 0
   minVel: 0
@@ -2200,7 +2200,7 @@ MonoBehaviour:
   spreadDecreaseAmmountRotated: 0
   randSpawnRangeAmmountRotated: 0
   material: {fileID: 2100000, guid: b091ab0951e50964198f463d48a4896b, type: 2}
-  limit: 10240
+  limit: 1000
   particleCount: 0
 --- !u!1 &1132262609
 GameObject:
@@ -3586,6 +3586,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: VariableControllerVelAdjuster
       objectReference: {fileID: 0}
+    - target: {fileID: 3008798892759447519, guid: 415679aa221e78f47bb416ddbef789f5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4069292743505973425, guid: 415679aa221e78f47bb416ddbef789f5, type: 3}
       propertyPath: varName
       value: Velocity Adjuster
@@ -3620,7 +3624,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5809484031491260658, guid: 415679aa221e78f47bb416ddbef789f5, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5809484031491260658, guid: 415679aa221e78f47bb416ddbef789f5, type: 3}
       propertyPath: m_AnchorMin.x
@@ -3628,7 +3632,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5809484031491260658, guid: 415679aa221e78f47bb416ddbef789f5, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5809484031491260658, guid: 415679aa221e78f47bb416ddbef789f5, type: 3}
       propertyPath: m_SizeDelta.x
@@ -3680,11 +3684,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5809484031491260658, guid: 415679aa221e78f47bb416ddbef789f5, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 131.63
       objectReference: {fileID: 0}
     - target: {fileID: 5809484031491260658, guid: 415679aa221e78f47bb416ddbef789f5, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -150.43884
       objectReference: {fileID: 0}
     - target: {fileID: 5809484031491260658, guid: 415679aa221e78f47bb416ddbef789f5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4511,7 +4515,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1132262610}
   m_Direction: 0
   m_MinValue: 0
-  m_MaxValue: 0.0004
+  m_MaxValue: 0.015
   m_WholeNumbers: 0
   m_Value: 0.000103
   m_OnValueChanged:

@@ -48,6 +48,8 @@ public class SmokeClass : MonoBehaviour
     {
         public Vector3 position;
         public Vector2 windInfluence;
+
+        public float RandomnessOfSpread;
     }
 
     #endregion
@@ -71,7 +73,7 @@ public class SmokeClass : MonoBehaviour
 
         for (int i = 0; i < limit; i++)
         {
-            instances.Add(new Particle { position = new Vector3(-6, 2, -3), windInfluence = new Vector2(0, 0) });
+            instances.Add(new Particle { position = new Vector3(-4, 2, -3), windInfluence = new Vector2(0, 0) });
             SystemManager.smokes.Add(Smoke);
         }
     }
@@ -84,7 +86,7 @@ public class SmokeClass : MonoBehaviour
         {
             Particle particle = instances[i];
 
-            particle.position += new Vector3(UnityEngine.Random.Range(0, 0.005f), UnityEngine.Random.Range(-0.005f, 0.005f), 0);
+            particle.position = CalculateNewPos(particle.position, GetRandomValues());
 
             instances[i] = particle;
 
@@ -104,6 +106,8 @@ public class SmokeClass : MonoBehaviour
     {
         if(SystemManager.simulationRunning)
         ParticleBehaviour();
+
+        Debug.Log(WindSystem.windInfluence);
     }
 
 
@@ -133,15 +137,12 @@ public class SmokeClass : MonoBehaviour
         alphaDecreaser = (alphaDecreaserIncrement * GetMagnitude(xVel, yVel) + UnityEngine.Random.Range(0, 0.001f));
     }
 
-    public void ManageMovement()
+    public Vector2 GetRandomValues()
     {
-        float randomnessX = UnityEngine.Random.Range(0, randRange);
-        float randomnessY = UnityEngine.Random.Range(0, randRange);
+        float randomnessX = UnityEngine.Random.Range(-randRange, randRange);
+        float randomnessY = UnityEngine.Random.Range(-randRange, randRange);
 
-        xVel = xVel + WindSystem.windInfluence.x;
-        yVel = yVel + WindSystem.windInfluence.y;
-
-        transform.position = CalculateNewPos(new Vector3(randomnessX, randomnessY, -3));
+        return new Vector2(randomnessX, randomnessY);
     }
 
     public void ManageSpread(SpriteRenderer sp, int ammountOfSmokeNearby)
@@ -182,18 +183,9 @@ public class SmokeClass : MonoBehaviour
             yVel = minVel;
     }
 
-    public Vector3 CalculateNewPos(Vector2 random)
+    public Vector3 CalculateNewPos(Vector3 originalPos, Vector2 random)
     {
-
-        if (WindSystem.windInfluence.x < 0)
-            transform.position = new Vector3(transform.position.x + xVel - random.x, transform.position.y, -3);
-        else
-            transform.position = new Vector3(transform.position.x + xVel + random.x, transform.position.y, -3);
-
-        if (WindSystem.windInfluence.y < 0)
-            transform.position = new Vector3(transform.position.x, transform.position.y + yVel - random.y, -3);
-        else
-            transform.position = new Vector3(transform.position.x, transform.position.y + yVel + random.y, -3);
+            transform.position = new Vector3(originalPos.x + WindSystem.windInfluence.x + random.x, originalPos.y + WindSystem.windInfluence.y + random.y, -3);
 
         return transform.position;
 

@@ -24,10 +24,10 @@ public class UIBehaviour : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        CalculateWindVariables();
+        Debug.Log(CalculateWindInfluence(CalculateWindVariables().Item1, CalculateWindVariables().Item2, CalculateWindVariables().Item3));
     }
 
-    void CalculateWindVariables()
+    (float, float, float) CalculateWindVariables()
     {
         windArrowParent.transform.localEulerAngles = new Vector3(0,0, -directionSlider.value);
         windUIArrowDir = (windArrowDirection.transform.position - windArrow.transform.position).normalized;
@@ -35,7 +35,16 @@ public class UIBehaviour : MonoBehaviour
         windIntensityScalar = IntensitySlider.value;
 
         windDirectionText.text = "(" + RoundToXPlace(2, windUIArrowDir.x) + ", " + RoundToXPlace(2, windUIArrowDir.y) + ")";
+
+        return (windUIArrowDir.x, windUIArrowDir.y, windIntensityScalar);
     }
+
+    Vector2 CalculateWindInfluence(float xWind, float yWind, float IntensityValue)
+    {
+        return new Vector2(xWind * IntensityValue, yWind * IntensityValue);
+    }
+
+
 
     string RoundToXPlace(int decimalPlaces, float text)
     {
